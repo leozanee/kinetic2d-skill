@@ -1,0 +1,165 @@
+{
+  "version": "1.0",
+  "characterId": "my-mascot-01",
+  "name": "My Mascot",
+  "subtitle": "Kinetic2D 2.5D Mascot",
+  "canvas": { "width": 1536, "height": 1536 },
+  "bones": [
+    { "id": "root", "name": "Root", "parentId": null, "pivot": { "x": 768, "y": 1400 },
+      "bindings": [
+        { "param": "ParamHop", "property": "ty", "inputRange": [0, 1], "outputRange": [0, -160], "easing": "easeOut" }
+      ] },
+    { "id": "body", "name": "Body", "parentId": "root", "pivot": { "x": 768, "y": 1380 },
+      "bindings": [
+        { "param": "ParamAngleX", "property": "perspectiveX", "inputRange": [-30, 30], "outputRange": [-0.35, 0.35] },
+        { "param": "ParamAngleY", "property": "perspectiveY", "inputRange": [-30, 30], "outputRange": [-0.2, 0.2] },
+        { "param": "ParamBodyAngleZ", "property": "rotation", "inputRange": [-10, 10], "outputRange": [-8, 8], "easing": "smooth" },
+        { "param": "ParamSquash", "property": "squashY", "inputRange": [0, 1], "outputRange": [0, 0.18], "easing": "smooth" },
+        { "param": "ParamSquash", "property": "scaleX", "inputRange": [-1, 1], "outputRange": [0.9, 1.12], "easing": "smooth" },
+        { "param": "ParamSquash", "property": "scaleY", "inputRange": [-1, 0], "outputRange": [1.12, 1.0], "easing": "smooth" }
+      ] },
+    { "id": "face", "name": "Face", "parentId": "body", "pivot": { "x": 768, "y": 820 },
+      "bindings": [
+        { "param": "ParamAngleX", "property": "tx", "inputRange": [-30, 30], "outputRange": [-18, 18] },
+        { "param": "ParamAngleX", "property": "perspectiveX", "inputRange": [-30, 30], "outputRange": [-0.6, 0.6] },
+        { "param": "ParamAngleY", "property": "ty", "inputRange": [-30, 30], "outputRange": [14, -14] }
+      ] },
+    { "id": "appendage_l", "name": "Appendage L", "parentId": "body", "pivot": { "x": 1080, "y": 960 },
+      "bindings": [
+        { "param": "ParamArmLA", "property": "rotation", "inputRange": [-1, 1], "outputRange": [-30, 30], "easing": "smooth" }
+      ] },
+    { "id": "appendage_r", "name": "Appendage R", "parentId": "body", "pivot": { "x": 456, "y": 960 },
+      "bindings": [
+        { "param": "ParamArmRA", "property": "rotation", "inputRange": [-1, 1], "outputRange": [30, -30], "easing": "smooth" }
+      ] },
+    { "id": "top_accessory", "name": "Top Accessory", "parentId": "body", "pivot": { "x": 768, "y": 400 },
+      "bindings": [
+        { "param": "ParamTopSway", "property": "rotation", "inputRange": [-1, 1], "outputRange": [-14, 14] }
+      ] }
+  ],
+  "layers": [
+    { "id": "shadow", "cubismId": "ArtMeshShadow", "name": "Ground Shadow", "group": "Shadow", "src": "layers/shadow.png",
+      "zIndex": 10, "depth": -1.0, "bbox": { "x": 480, "y": 1360, "width": 576, "height": 90 }, "pivot": { "x": 768, "y": 1405 },
+      "boneId": "root", "meshGrid": [2, 2], "defaultVisible": true, "defaultOpacity": 0.5, "blendMode": "multiply",
+      "bindings": [
+        { "param": "ParamHop", "property": "ty", "inputRange": [0, 1], "outputRange": [0, 160] },
+        { "param": "ParamHop", "property": "scaleX", "inputRange": [0, 1], "outputRange": [1.0, 0.7] },
+        { "param": "ParamHop", "property": "opacity", "inputRange": [0, 1], "outputRange": [1.0, 0.5] }
+      ] },
+    { "id": "appendage_r", "cubismId": "ArtMeshAppendageR", "name": "Appendage R", "group": "Appendages", "src": "layers/appendage_r.png",
+      "zIndex": 20, "depth": -0.2, "bbox": { "x": 330, "y": 900, "width": 180, "height": 200 }, "pivot": { "x": 456, "y": 960 },
+      "boneId": "appendage_r", "meshGrid": [4, 6], "defaultVisible": true, "bindings": [] },
+    { "id": "body", "cubismId": "ArtMeshBody", "name": "Body", "group": "Body", "src": "layers/body.png",
+      "zIndex": 30, "depth": 0.0, "bbox": { "x": 400, "y": 420, "width": 736, "height": 980 }, "pivot": { "x": 768, "y": 1380 },
+      "boneId": "body", "meshGrid": [14, 14], "defaultVisible": true,
+      "bindings": [ { "param": "ParamBreath", "property": "breatheExpand", "inputRange": [0, 1], "outputRange": [0, 1], "easing": "smooth" } ] },
+    { "id": "body_highlight", "cubismId": "ArtMeshBodyHighlight", "name": "Body Highlight", "group": "Body", "src": "layers/body_highlight.png",
+      "zIndex": 40, "depth": 0.3, "bbox": { "x": 520, "y": 520, "width": 220, "height": 200 }, "pivot": { "x": 630, "y": 620 },
+      "boneId": "body", "meshGrid": [4, 4], "defaultVisible": true, "blendMode": "screen",
+      "bindings": [ { "param": "ParamAngleX", "property": "tx", "inputRange": [-30, 30], "outputRange": [14, -14] } ] },
+    { "id": "eye_l", "cubismId": "ArtMeshEyeL", "name": "Eye L", "group": "Face", "src": "layers/eye_l.png",
+      "zIndex": 50, "depth": 0.5, "bbox": { "x": 840, "y": 740, "width": 90, "height": 110 }, "pivot": { "x": 885, "y": 795 },
+      "boneId": "face", "meshGrid": [6, 6], "defaultVisible": true,
+      "bindings": [
+        { "param": "ParamEyeLOpen", "property": "squashY", "inputRange": [0, 1], "outputRange": [0.95, 0] },
+        { "param": "ParamEyeLOpen", "property": "opacity", "inputRange": [0, 0.15], "outputRange": [0, 1] },
+        { "param": "ParamEyeBallX", "property": "tx", "inputRange": [-1, 1], "outputRange": [-8, 8] }
+      ] },
+    { "id": "eye_l_closed", "cubismId": "ArtMeshEyeLClosed", "name": "Eye L Closed", "group": "Face", "src": "layers/eye_l_closed.png",
+      "zIndex": 51, "depth": 0.5, "bbox": { "x": 835, "y": 785, "width": 100, "height": 30 }, "pivot": { "x": 885, "y": 800 },
+      "boneId": "face", "meshGrid": [6, 3], "defaultVisible": true,
+      "bindings": [ { "param": "ParamEyeLOpen", "property": "opacity", "inputRange": [0, 0.15], "outputRange": [1, 0] } ] },
+    { "id": "eye_r", "cubismId": "ArtMeshEyeR", "name": "Eye R", "group": "Face", "src": "layers/eye_r.png",
+      "zIndex": 50, "depth": 0.5, "bbox": { "x": 606, "y": 740, "width": 90, "height": 110 }, "pivot": { "x": 651, "y": 795 },
+      "boneId": "face", "meshGrid": [6, 6], "defaultVisible": true,
+      "bindings": [
+        { "param": "ParamEyeROpen", "property": "squashY", "inputRange": [0, 1], "outputRange": [0.95, 0] },
+        { "param": "ParamEyeROpen", "property": "opacity", "inputRange": [0, 0.15], "outputRange": [0, 1] },
+        { "param": "ParamEyeBallX", "property": "tx", "inputRange": [-1, 1], "outputRange": [-8, 8] }
+      ] },
+    { "id": "eye_r_closed", "cubismId": "ArtMeshEyeRClosed", "name": "Eye R Closed", "group": "Face", "src": "layers/eye_r_closed.png",
+      "zIndex": 51, "depth": 0.5, "bbox": { "x": 601, "y": 785, "width": 100, "height": 30 }, "pivot": { "x": 651, "y": 800 },
+      "boneId": "face", "meshGrid": [6, 3], "defaultVisible": true,
+      "bindings": [ { "param": "ParamEyeROpen", "property": "opacity", "inputRange": [0, 0.15], "outputRange": [1, 0] } ] },
+    { "id": "blush", "cubismId": "ArtMeshBlush", "name": "Blush", "group": "Face", "src": "layers/blush.png",
+      "zIndex": 55, "depth": 0.45, "bbox": { "x": 560, "y": 860, "width": 416, "height": 70 }, "pivot": { "x": 768, "y": 895 },
+      "boneId": "face", "meshGrid": [6, 2], "defaultVisible": true, "blendMode": "multiply",
+      "bindings": [ { "param": "ParamCheek", "property": "opacity", "inputRange": [0, 1], "outputRange": [0, 1] } ] },
+    { "id": "mouth_closed", "cubismId": "ArtMeshMouthClosed", "name": "Mouth Closed", "group": "Mouth", "src": "layers/mouth_closed.png",
+      "zIndex": 60, "depth": 0.55, "bbox": { "x": 723, "y": 880, "width": 90, "height": 30 }, "pivot": { "x": 768, "y": 895 },
+      "boneId": "face", "meshGrid": [6, 3], "defaultVisible": true,
+      "bindings": [
+        { "param": "ParamMouthOpenY", "property": "opacity", "inputRange": [0, 0.25], "outputRange": [1, 0] },
+        { "param": "ParamMouthForm", "property": "arcBend", "inputRange": [-1, 1], "outputRange": [-8, 8] }
+      ] },
+    { "id": "mouth_open", "cubismId": "ArtMeshMouthOpen", "name": "Mouth Open", "group": "Mouth", "src": "layers/mouth_open.png",
+      "zIndex": 61, "depth": 0.55, "bbox": { "x": 718, "y": 870, "width": 100, "height": 80 }, "pivot": { "x": 768, "y": 885 },
+      "boneId": "face", "meshGrid": [6, 6], "defaultVisible": true,
+      "bindings": [
+        { "param": "ParamMouthOpenY", "property": "opacity", "inputRange": [0, 0.25], "outputRange": [0, 1] },
+        { "param": "ParamMouthOpenY", "property": "scaleY", "inputRange": [0.25, 1], "outputRange": [0.55, 1.0] }
+      ] },
+    { "id": "appendage_l", "cubismId": "ArtMeshAppendageL", "name": "Appendage L", "group": "Appendages", "src": "layers/appendage_l.png",
+      "zIndex": 70, "depth": 0.2, "bbox": { "x": 1026, "y": 900, "width": 180, "height": 200 }, "pivot": { "x": 1080, "y": 960 },
+      "boneId": "appendage_l", "meshGrid": [4, 6], "defaultVisible": true, "bindings": [] },
+    { "id": "top_accessory", "cubismId": "ArtMeshTopAccessory", "name": "Top Accessory", "group": "Accessory", "src": "layers/top_accessory.png",
+      "zIndex": 80, "depth": 0.1, "bbox": { "x": 690, "y": 230, "width": 160, "height": 220 }, "pivot": { "x": 768, "y": 430 },
+      "boneId": "top_accessory", "meshGrid": [4, 8], "defaultVisible": true,
+      "bindings": [ { "param": "ParamTopSway", "property": "swayBottom", "inputRange": [-1, 1], "outputRange": [0.1, -0.1] } ] }
+  ],
+  "parameters": [
+    { "id": "ParamAngleX", "name": "Look X", "group": "Head", "min": -30, "max": 30, "default": 0 },
+    { "id": "ParamAngleY", "name": "Look Y", "group": "Head", "min": -30, "max": 30, "default": 0 },
+    { "id": "ParamEyeLOpen", "name": "Eye L Open", "group": "Eyes", "min": 0, "max": 1, "default": 1, "step": 0.01 },
+    { "id": "ParamEyeROpen", "name": "Eye R Open", "group": "Eyes", "min": 0, "max": 1, "default": 1, "step": 0.01 },
+    { "id": "ParamEyeBallX", "name": "Gaze X", "group": "Eyes", "min": -1, "max": 1, "default": 0, "step": 0.01 },
+    { "id": "ParamMouthOpenY", "name": "Mouth Open", "group": "Mouth", "min": 0, "max": 1, "default": 0, "step": 0.01 },
+    { "id": "ParamMouthForm", "name": "Mouth Smile", "group": "Mouth", "min": -1, "max": 1, "default": 0, "step": 0.01 },
+    { "id": "ParamCheek", "name": "Blush", "group": "Mouth", "min": 0, "max": 1, "default": 0, "step": 0.01 },
+    { "id": "ParamBodyAngleZ", "name": "Wobble", "group": "Body", "min": -10, "max": 10, "default": 0 },
+    { "id": "ParamBreath", "name": "Breath", "group": "Body", "min": 0, "max": 1, "default": 0, "step": 0.01 },
+    { "id": "ParamSquash", "name": "Squash / Stretch", "group": "Body", "min": -1, "max": 1, "default": 0, "step": 0.01 },
+    { "id": "ParamHop", "name": "Hop Height", "group": "Combat", "min": 0, "max": 1, "default": 0, "step": 0.01 },
+    { "id": "ParamArmLA", "name": "Appendage L Raise", "group": "Combat", "min": -1, "max": 1, "default": 0, "step": 0.01 },
+    { "id": "ParamArmRA", "name": "Appendage R Raise", "group": "Action", "min": -1, "max": 1, "default": 0, "step": 0.01 },
+    { "id": "ParamTopSway", "name": "Top Accessory Sway", "group": "Physics", "min": -1, "max": 1, "default": 0, "step": 0.01 }
+  ],
+  "parameterGroups": ["Head", "Eyes", "Mouth", "Body", "Action", "Physics"],
+  "physics": [
+    { "id": "top_sway", "name": "Top Accessory", "inputParams": [ { "param": "ParamAngleX", "weight": 0.7 }, { "param": "ParamBodyAngleZ", "weight": 0.8 }, { "param": "ParamHop", "weight": 0.5 } ],
+      "outputParam": "ParamTopSway", "stiffness": 150, "damping": 14, "scale": 0.05, "min": -1, "max": 1 }
+  ],
+  "expressions": [
+    { "id": "happy", "name": "Happy", "hotkey": "1", "description": "Squinty smile with blush",
+      "params": { "ParamEyeLOpen": 0.45, "ParamEyeROpen": 0.45, "ParamMouthForm": 1, "ParamMouthOpenY": 0.35, "ParamCheek": 0.8 } },
+    { "id": "pout", "name": "Pout", "hotkey": "2", "description": "Puffed and grumpy",
+      "params": { "ParamMouthForm": -1, "ParamSquash": -0.3, "ParamCheek": 0.4 } },
+    { "id": "sleepy", "name": "Sleepy", "hotkey": "3", "description": "Melting and drowsy",
+      "params": { "ParamEyeLOpen": 0.15, "ParamEyeROpen": 0.15, "ParamSquash": 0.6, "ParamBodyAngleZ": 4 } }
+  ],
+  "motions": [
+    { "id": "idle_bob", "name": "Idle Bob", "duration": 2.4, "loop": true, "category": "idle",
+      "keyframes": [
+        { "time": 0, "params": { "ParamBreath": 0, "ParamSquash": 0 }, "easing": "easeInOut" },
+        { "time": 1.2, "params": { "ParamBreath": 1, "ParamSquash": -0.15 }, "easing": "easeInOut" },
+        { "time": 2.4, "params": { "ParamBreath": 0, "ParamSquash": 0 } }
+      ] },
+    { "id": "hop", "name": "Hop", "duration": 0.8, "loop": false, "category": "action",
+      "keyframes": [
+        { "time": 0, "params": { "ParamSquash": 0, "ParamHop": 0 } },
+        { "time": 0.12, "params": { "ParamSquash": 0.8, "ParamHop": 0 }, "easing": "easeOut" },
+        { "time": 0.36, "params": { "ParamSquash": -0.7, "ParamHop": 1 }, "easing": "easeOut" },
+        { "time": 0.6, "params": { "ParamSquash": 0.6, "ParamHop": 0 }, "easing": "easeIn" },
+        { "time": 0.8, "params": { "ParamSquash": 0, "ParamHop": 0 }, "easing": "smooth" }
+      ] },
+    { "id": "wiggle", "name": "Wiggle", "duration": 1.0, "loop": false, "category": "reaction",
+      "keyframes": [
+        { "time": 0, "params": { "ParamBodyAngleZ": 0 } },
+        { "time": 0.25, "params": { "ParamBodyAngleZ": -8 }, "easing": "smooth" },
+        { "time": 0.5, "params": { "ParamBodyAngleZ": 8 }, "easing": "smooth" },
+        { "time": 0.75, "params": { "ParamBodyAngleZ": -4 }, "easing": "smooth" },
+        { "time": 1.0, "params": { "ParamBodyAngleZ": 0 }, "easing": "smooth" }
+      ] }
+  ],
+  "quickActionIds": ["hop", "wiggle"]
+}

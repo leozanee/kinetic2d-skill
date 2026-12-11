@@ -1,0 +1,57 @@
+{
+  "bgThreshold": 244,
+  "defaults": { "pad": 4, "decontaminate": true, "feather": 0.8 },
+  "sources": {
+    "base": "generated/base_neutral.png",
+    "body_core": "generated/underlayer_body_core.png",
+    "sclera": "generated/underlayer_eye_sclera.png",
+    "eyes_closed": "generated/variant_eyes_closed.png",
+    "mouth_open": "generated/viseme_a.png"
+  },
+  "layers": [
+    {
+      "id": "appendage_r",
+      "source": "base",
+      "mask": { "type": "polygon", "points": [[330, 900], [520, 900], [520, 1110], [330, 1110]] },
+      "punchCavities": true,
+      "cavityMinArea": 64
+    },
+    {
+      "id": "body",
+      "source": "body_core",
+      "mask": { "type": "polygon", "points": [[400, 420], [1136, 420], [1136, 1400], [400, 1400]] },
+      "subtract": ["layer:appendage_r"],
+      "punchCavities": true
+    },
+    {
+      "id": "eye_l_white",
+      "source": "sclera",
+      "mask": { "type": "ellipse", "cx": 885, "cy": 795, "rx": 46, "ry": 56, "feather": 0.6 },
+      "decontaminate": false,
+      "pad": 2
+    },
+    {
+      "id": "eye_l_iris",
+      "source": "base",
+      "mask": {
+        "type": "diff", "against": "sclera", "threshold": 18,
+        "within": { "type": "ellipse", "cx": 885, "cy": 795, "rx": 44, "ry": 54 }
+      },
+      "decontaminate": false
+    },
+    {
+      "id": "eye_l_closed",
+      "source": "eyes_closed",
+      "mask": { "type": "rect", "x": 830, "y": 770, "w": 110, "h": 50 },
+      "decontaminate": false,
+      "pad": 2
+    },
+    {
+      "id": "mouth_open",
+      "source": "mouth_open",
+      "mask": { "type": "ellipse", "cx": 768, "cy": 905, "rx": 60, "ry": 45, "feather": 0.8 },
+      "decontaminate": false,
+      "pad": 3
+    }
+  ]
+}
